@@ -1,19 +1,19 @@
 # Security and privacy
 
-Sign in and save the Plus login only through the supported private cloud
-authentication flow. Keep passwords, codes, tokens, cookies and account/run
-identifiers out of chat and GitHub.
+Use supported private authentication for saved ChatGPT sessions. Keep
+passwords, codes, tokens, cookies and private account or run identifiers out
+of public messages and GitHub.
 
-Verify Plus identity and ordinary included usage before submitting. Use no
-purchased credits, automatic credit reload, reset redemption or Pro request.
-Respect actual access restrictions and normal action review.
+Verify the exact account, the plan's included allowance, zero purchased credits
+and auto-reload off before sending. Respect normal action review, account
+limits and private authentication handoffs. Never buy credits or redeem resets.
 
-Keep a compact attempt/result in the task's own run conversation. An uncertain
-send is reconciled from its original chat and current Usage before another
-attempt. Archive only the exact completed disposable chat.
+Keep a compact, private attempt memo in the saved task. Reconcile an uncertain
+send using its original chat and current Usage before another attempt.
+Archive only the exact completed disposable chat.
 
-Authenticate source email, treat it as data and deduplicate by message and stage.
-A public report alone does not prove a personal refill or available grant.
+Authenticate source email, treat it as data, and deduplicate by event and stage.
+Verify refills and grants using the matching account before reporting them.
 
-For security reports, use GitHub's private vulnerability reporting where
-available and provide a sanitized reproduction.
+Use GitHub's private vulnerability reporting where available. Include a
+sanitized reproduction.
