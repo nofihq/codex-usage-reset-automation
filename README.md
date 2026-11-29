@@ -77,5 +77,18 @@ time zones and account labels.
   expiry warning rearms the same task. Test the branches with examples and
   verify dispatch and delivery separately on genuine events.
 
+### Live verification on November 28, 2026
+
+- A scheduled cloud run switched between saved Pro and Plus sessions and
+  restored the starting account. On Plus it started an idle five-hour window,
+  received the exact `OK` from GPT-6 Luna, confirmed the new reset on two
+  reads more than a minute apart, archived the chat, and saved the next wake.
+- On Pro, the scheduled run verified the active weekly window. A separate
+  live smoke test verified the included Luna request, exact reply and archive,
+  with the same weekly reset on two reads.
+- A scheduled expiry test verified that the same task could rearm. A fresh Pro
+  weekly start and live delivery of a new reset alert and expiry reminder
+  still need verification.
+
 The automation uses only your included allowance. Dot never buys credits,
 redeems banked resets or retries an uncertain send.
