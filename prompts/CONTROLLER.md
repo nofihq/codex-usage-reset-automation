@@ -6,6 +6,9 @@ Verify **Settings → Account** on a fresh tab you own. For multiple accounts,
 check them in sequence with the normal switcher and verify each destination.
 Restore the initial account and close your tab. If normal browser control or
 identity is uncertain, skip the affected account and report a new blocker once.
+If a switch or restore cannot be confirmed, leave both saved sign-ins in place
+and keep the next wake enabled. Verify the actual starting identity again on
+that wake before doing account work.
 
 Use the matching connected Gmail only through an available supported secure
 email-code handoff for a fresh authorized sign-in. Keep codes private.
@@ -30,8 +33,9 @@ For an active window, record its verified boundary and send nothing. For an
 idle window, require affirmative evidence that the previous interval ended or
 that the current plan's interval is freshly idle. A rounded 100% or changing
 relative estimate alone is insufficient. A confirmed global report prompts a
-live check. A forecast or new banked grant leaves the timer alone. For a reset
-the owner uses, follow the actual change in Usage.
+live check. A forecast or new banked grant leaves the timer alone. If Usage
+shows a changed reset boundary, schedule from that verified boundary and
+attribute the change only when the account evidence identifies its cause.
 
 Save the next native run at the earliest applicable future fixed boundary plus
 two minutes, capped by a five-hour recovery check. Keep the five-hour repeat,

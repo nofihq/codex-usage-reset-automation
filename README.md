@@ -77,18 +77,24 @@ time zones and account labels.
   expiry warning rearms the same task. Test the branches with examples and
   verify dispatch and delivery separately on genuine events.
 
-### Live verification on November 28, 2026
+### Live verification
 
-- A scheduled cloud run switched between saved Pro and Plus sessions and
-  restored the starting account. On Plus it started an idle five-hour window,
-  received the exact `OK` from GPT-6 Luna, confirmed the new reset on two
-  reads more than a minute apart, archived the chat, and saved the next wake.
-- On Pro, the scheduled run verified the active weekly window. A separate
-  live smoke test verified the included Luna request, exact reply and archive,
-  with the same weekly reset on two reads.
-- A scheduled expiry test verified that the same task could rearm. A fresh Pro
-  weekly start and live delivery of a new reset alert and expiry reminder
-  still need verification.
+- **Plus and account switching.** Repeated unattended cloud runs switched
+  between saved Pro and Plus sessions and restored the starting account on
+  successful round trips. The Plus runs started idle five-hour windows,
+  received the exact `OK` from GPT-6 Luna, confirmed the reset on two reads
+  more than a minute apart, archived the chat, and scheduled the next run.
+  After a switch failed verification, the following scheduled run recovered
+  without manual intervention.
+- **Pro.** Scheduled checks verified the weekly allowance. A live smoke
+  test within an active Pro week sent one included Luna request, verified
+  the exact `OK`, archived the chat, and confirmed the weekly reset time on
+  two reads.
+- **Reset alerts and reminders.** Dot's chat history records confirmed global
+  reset notices, banked announcements matched to their source emails, and
+  real 72-hour and 24-hour expiry warnings. Live Usage reads verified
+  account-specific banked inventory and expiry dates. A scheduled expiry test
+  verified that the same task rearms for its next reminder.
 
 The automation uses only your included allowance. Dot never buys credits,
 redeems banked resets or retries an uncertain send.
