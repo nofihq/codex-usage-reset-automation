@@ -27,7 +27,10 @@ confirmed-global handoff from the reset-email task. Read the current plan,
 - **Pro with a weekly row only.** Use the weekly window and its included
   allowance. Apply the five-hour recovery cadence to checks only.
 - **Changed plan.** Use the new rules when the live plan and matching Usage rows
-  appear. Skip a write while readings are ambiguous.
+  appear. If both accounts are on Plus, apply the same five-hour rules to each
+  account's own window. Preserve the previous plan's attempt evidence and
+  reconcile any outstanding attempt that could apply to the new window. Skip a
+  write while readings are ambiguous.
 
 For an active window, record its verified boundary and send nothing. For an
 idle window, require affirmative evidence that the previous interval ended or

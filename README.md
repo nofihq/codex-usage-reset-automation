@@ -10,7 +10,10 @@ and schedules the next check. Your computer can be off.
 | Pro with a weekly limit only | Start an idle weekly window when the included weekly allowance permits it. |
 
 Dot reads the live plan and allowances each time, so a plan change takes effect
-on the next check. See [OpenAI's Work and Codex usage guide](https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex).
+on the next check. With two Plus accounts, each follows the same five-hour
+rules on its own window. One task schedules the next check from the earliest
+verified boundary, with a five-hour fallback.
+See [OpenAI's Work and Codex usage guide](https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex).
 
 ## Set up
 
@@ -90,6 +93,9 @@ time zones and account labels.
   test within an active Pro week sent one included Luna request, verified
   the exact `OK`, archived the chat, and confirmed the weekly reset time on
   two reads.
+- **Pro to Plus.** A scheduled check detected the plan change and read
+  both accounts' live Plus five-hour and weekly limits. It skipped prompts
+  while the two five-hour windows were active.
 - **Reset alerts and reminders.** Dot's chat history records confirmed global
   reset notices, banked announcements matched to their source emails, and
   real 72-hour and 24-hour expiry warnings. Live Usage reads verified
