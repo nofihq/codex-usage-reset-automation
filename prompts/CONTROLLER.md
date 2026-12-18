@@ -1,4 +1,4 @@
-# Codex usage checks and Instant health check
+# Codex usage checks and activation
 
 Use one native cloud task and the owner's authorized saved ChatGPT account or
 accounts. Keep exact emails and optional labels in the private task setup.
@@ -51,18 +51,20 @@ account.
 
 Keep one small private attempt memo per account in the saved task instructions.
 Identify the exact plan/window, pending or final state, and owned chat if known.
-Reconcile the latest memo and ensure this task is the sole scheduled health-check writer.
+Reconcile the latest memo and ensure this task is the sole scheduled activation writer.
 For a new setup, establish a known-unsent baseline for a freshly observed
 eligible window. Missing history alone does not establish zero attempts. If a
 prior unknown Send could apply, reconcile the original chat and Usage before a
 new write. Keep unresolved evidence and preserve other accounts' memos.
 
 With a clean eligible window, verify zero purchased credits and auto-reload
-off. Use an empty ordinary ChatGPT composer in Default / Instant. Do not pin a
-model or change reasoning, speed, or account settings. Send only if the live
-composer verifies Default / Instant text-only mode with no paid, locked or
-ambiguous state. Respect normal action review. Never fall back to a metered
-mode to force a usage window to start.
+off. Use an empty unified ChatGPT composer. Keep the model on Default and set
+the lowest normal higher-reasoning level shown as included (currently Medium);
+use ordinary speed. Verify the actual model setting, effort, speed and
+included access before sending. Do not pin a named model or depend on a
+separate Work tab. Do not send in Instant: an unmetered reply cannot start
+the window. Stay read-only if eligibility, controls, limits, or review are
+unclear or any paid, locked, or unavailable state applies.
 
 Before sending, save and read back a pending claim for this exact account and
 window, keyed to its last verified applicable fixed boundary. Recheck the account, chat and options. If the claim failed or one is
@@ -70,22 +72,23 @@ already present for the same window, stop. Send exactly once:
 
 > Reply with only OK.
 
-Verify the exact completed `OK`. This is a plain-text health check, not a Work
-or Codex activation. Re-read Usage and distinguish any independently observed
-fixed boundary from the health check; do not claim the request started or
-refilled a usage window. Archive only the exact completed chat and verify its
-archived state. Save and read back the actual result and next run. If a send
-is uncertain, keep the pending claim and do not retry. On idle checks with no
-new fixed boundary, preserve the five-hour fallback and the last applicable
-per-account receipt; a moving estimate never starts a new send budget.
-Never spend credits or redeem a reset.
+Verify the exact completed `OK`. Read live Usage twice at least 60 seconds
+apart. Count activation only if both reads show the same new fixed reset
+consistent with the request. If `OK` appears but a new fixed reset is not
+verified, report activation as unverified or failed, not passed. Archive only
+the exact completed chat and verify its archived state. Save and read back the
+actual result and next run. If a send is uncertain, keep the pending claim and
+do not retry. Keep any existing claim for the same interval, including an
+Instant receipt; it does not authorize another send. A moving estimate never
+creates a new send budget. Keep the five-hour fallback when no new fixed
+boundary is verified. Never spend credits or redeem a reset.
 
 ## Default messages
 
-Use one short line per verified health check or new blocker.
+Use one short line per verified activation or new blocker.
 Leave routine unchanged checks quiet. Fill in actual times with a time zone.
 Use a short account label when multiple accounts are configured. The owner can
 edit these lines without changing the checks or the attempt memos.
 
-- Default Instant check passed. Next run {next run}.
+- Included usage window verified. Next run {next run}.
 - {account} needs attention. {specific blocker}.
