@@ -4,7 +4,8 @@ One native Dot cloud task checks ChatGPT Plus and Pro usage, then optionally
 sends one tiny Default / Instant text-only health check when eligible. It
 archives the completed check chat and schedules the next check. Your computer
 can be off. An Instant `OK` confirms the chat path works, not that a metered
-window started. See [OpenAI’s unified composer guide](https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt).
+window started. It uses the unified ChatGPT composer, not a separate Work tab
+or Work model controls. The Codex app remains separate. See [OpenAI’s unified composer guide](https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt).
 
 | What your account shows in Usage | What Dot checks |
 | --- | --- |
