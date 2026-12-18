@@ -1,13 +1,15 @@
 # Codex usage windows with Dot
 
-One native Dot cloud task checks ChatGPT Plus and Pro usage. It starts an
-eligible idle Work/Codex window with one small request, archives the test chat,
-and schedules the next check. Your computer can be off.
+One native Dot cloud task checks ChatGPT Plus and Pro usage, then optionally
+sends one tiny Default / Instant text-only health check when eligible. It
+archives the completed check chat and schedules the next check. Your computer
+can be off. An Instant `OK` confirms the chat path works, not that a metered
+window started. See [OpenAI’s unified composer guide](https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt).
 
 | What your account shows in Usage | What Dot checks |
 | --- | --- |
-| Plus with a five-hour limit and a weekly cap | Start an idle five-hour window when both allowances permit it. |
-| Pro with a weekly limit only | Start an idle weekly window when the included weekly allowance permits it. |
+| Plus with a five-hour limit and a weekly cap | Read both rows and use verified boundaries; skip active windows and limiting caps. |
+| Pro with a weekly limit only | Read the weekly allowance and verify the actual weekly boundary. |
 
 Dot reads the live plan and allowances each time, so a plan change takes effect
 on the next check. With two Plus accounts, each follows the same five-hour
@@ -20,7 +22,7 @@ See [OpenAI's Work and Codex usage guide](https://help.openai.com/en/articles/20
 1. Sign in to ChatGPT in Dot's cloud browser. For two accounts, add both through
    the normal account switcher. Give Dot the exact account emails and optional
    labels privately. One account is enough.
-2. Give Dot the [activation prompt](prompts/CONTROLLER.md) and ask it to update
+2. Give Dot the [controller prompt](prompts/CONTROLLER.md) and ask it to update
    your existing activation task or create one native cloud task. Schedule the
    first check for a verified eligible reset plus two minutes, or within five
    hours if sooner. If Usage shows an eligible idle window, you can run the
@@ -60,8 +62,7 @@ time zones and account labels.
 
 | Event | Example |
 | --- | --- |
-| Plus activation | Activated 5-hour window. Next run {time and zone}. |
-| Pro activation | Activated Pro weekly window. Next run {date, time and zone}. |
+| Health check | Default Instant check passed. Next run {time and zone}. |
 | Forecast | Possible global reset. |
 | Confirmation | Tibo confirmed a global reset. Checking your Usage. |
 | Banked grant | Banked reset available on {account}. Expires {date, time and zone}. |
@@ -71,16 +72,15 @@ time zones and account labels.
 
 - Watch a real scheduled wake. With an active window, check that Dot reads the
   correct allowance and keeps or updates the next run without sending.
-- With an eligible idle window, verify the completed `OK`, the new fixed reset
-  on two reads at least a minute apart, the exact archived chat and the saved
-  next run. An explicitly requested active-window smoke test can verify model
-  access, the reply and archiving. It cannot verify a fresh window.
+- With an eligible idle window, verify the exact completed `OK`, the exact
+  archived chat, the saved next run and the account’s actual Usage readback.
+  Do not claim the check started a new metered window.
 - Check that a forecast and its confirmation each get one notice, redelivery is
   quiet, a banked grant only appears as available after an account check, and an
   expiry warning rearms the same task. Test the branches with examples and
   verify dispatch and delivery separately on genuine events.
 
-### Live verification
+### Historical live verification (previous metered workflow)
 
 - **Plus and account switching.** Repeated unattended cloud runs switched
   between saved Pro and Plus sessions and restored the starting account on
@@ -102,5 +102,5 @@ time zones and account labels.
   account-specific banked inventory and expiry dates. A scheduled expiry test
   verified that the same task rearms for its next reminder.
 
-The automation uses only your included allowance. Dot never buys credits,
+Dot stays on the plain Default / Instant path. It never buys credits,
 redeems banked resets or retries an uncertain send.
