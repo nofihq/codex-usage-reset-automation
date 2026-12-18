@@ -3,9 +3,9 @@
 One native Dot cloud task checks ChatGPT Plus and Pro usage, then optionally
 sends one tiny included request to start an eligible idle usage window. It
 archives the completed check chat and schedules the next check. Your computer
-can be off. Keep the unified composer on Default at the lowest included
-higher-reasoning level available, with ordinary speed. No named model or
-separate Work controls are required. The Codex app remains separate. See [OpenAI’s unified composer guide](https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt).
+can be off. Use Default with Medium reasoning and ordinary speed in the
+unified composer. If Medium isn't available or included, skip the send. Don't
+substitute another reasoning level or pin a model. No separate Work controls are required. The Codex app remains separate. See [OpenAI’s unified composer guide](https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt).
 
 | What your account shows in Usage | What Dot checks |
 | --- | --- |
@@ -86,7 +86,12 @@ time zones and account labels.
 Earlier live runs verified saved-account switching and restoration, Plus and
 Pro Usage reads, a plan transition, and fixed reset readbacks. They also
 verified reset notices, banked inventory checks, expiry warnings, and expiry
-task rearming. These past results do not verify the current activation path.
+task rearming.
+
+In a manual Plus test on December 18, 2026, Default with Medium returned one
+exact `OK` and started a new fixed five-hour window, confirmed by two Usage
+reads 73 seconds apart. A prior Instant `OK` did not start a window. The
+Medium test verifies manual activation only, not a scheduled run.
 
 Dot stays on Default and uses included allowance only. It never buys credits,
 redeems banked resets or retries an uncertain send.
