@@ -59,8 +59,9 @@ new write. Keep unresolved evidence and preserve other accounts' memos.
 
 With a clean eligible window, verify zero purchased credits and auto-reload
 off. Use an empty unified ChatGPT composer. Keep the model on Default and set
-the lowest normal higher-reasoning level shown as included (currently Medium);
-use ordinary speed. Verify the actual model setting, effort, speed and
+Medium reasoning; use ordinary speed. If Default with Medium isn't available
+and confirmed as included, skip the send. Do not substitute another reasoning
+level. Verify the actual model setting, effort, speed and
 included access before sending. Do not pin a named model or depend on a
 separate Work tab. Do not send in Instant: an unmetered reply cannot start
 the window. Stay read-only if eligibility, controls, limits, or review are
