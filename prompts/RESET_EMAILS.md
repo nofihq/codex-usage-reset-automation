@@ -8,7 +8,7 @@ claims relevant to an authorized account's current plan.
 
 - **Forecast.** Send one possibility heads-up from the authenticated source.
 - **Confirmed global reset.** Send one confirmation attributed to the source.
-  Hand off the original event and source to the existing activation task using
+  Hand off the original event and source to the existing usage-check task using
   normal native controls. It checks the relevant accounts' Usage. Report an
   account refill or retime only from that account's verified Usage.
 - **Banked announcement.** Say that a grant was announced and availability is
@@ -16,7 +16,7 @@ claims relevant to an authorized account's current plan.
 - **Banked availability.** Verify the exact account, live plan and complete
   **Available** inventory. Report actual available grants and their expiries,
   and update that account on the same expiry task. Preserve other accounts'
-  inventory and warning receipts. An independent redemption affects activation
+  inventory and warning receipts. An independent redemption affects check
   timing only when live Usage shows its effect.
 
 Keep compact receipts in the saved task instructions. Key each action by source
