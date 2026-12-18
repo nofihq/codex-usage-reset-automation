@@ -27,7 +27,7 @@ Rearm the same one-time task for the earliest future pending phase. Read back
 the exact date, time zone and enabled state. A one-time task can become disabled
 as it dispatches. Rearm from that occurrence, respecting an explicit owner
 pause. When no phases remain, record completion. Never redeem a grant or change
-the separate activation timer.
+the separate usage-check timer.
 
 ## Default messages
 
