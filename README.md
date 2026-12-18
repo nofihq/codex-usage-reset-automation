@@ -16,7 +16,6 @@ Dot reads the live plan and allowances each time, so a plan change takes effect
 on the next check. With two Plus accounts, each follows the same five-hour
 rules on its own window. One task schedules the next check from the earliest
 verified boundary, with a five-hour fallback.
-See [OpenAI's Work and Codex usage guide](https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex).
 
 ## Set up
 
@@ -24,7 +23,7 @@ See [OpenAI's Work and Codex usage guide](https://help.openai.com/en/articles/20
    the normal account switcher. Give Dot the exact account emails and optional
    labels privately. One account is enough.
 2. Give Dot the [controller prompt](prompts/CONTROLLER.md) and ask it to update
-   your existing activation task or create one native cloud task. Schedule the
+   your existing usage-check task or create one native cloud task. Schedule the
    first check for a verified eligible reset plus two minutes, or within five
    hours if sooner. If Usage shows an eligible idle window, you can run the
    first check now. Keep a five-hour repeating fallback.
@@ -81,27 +80,12 @@ time zones and account labels.
   expiry warning rearms the same task. Test the branches with examples and
   verify dispatch and delivery separately on genuine events.
 
-### Historical live verification (previous metered workflow)
+### Previously verified
 
-- **Plus and account switching.** Repeated unattended cloud runs switched
-  between saved Pro and Plus sessions and restored the starting account on
-  successful round trips. The Plus runs started idle five-hour windows,
-  received the exact `OK` from GPT-6 Luna, confirmed the reset on two reads
-  more than a minute apart, archived the chat, and scheduled the next run.
-  After a switch failed verification, the following scheduled run recovered
-  without manual intervention.
-- **Pro.** Scheduled checks verified the weekly allowance. A live smoke
-  test within an active Pro week sent one included Luna request, verified
-  the exact `OK`, archived the chat, and confirmed the weekly reset time on
-  two reads.
-- **Pro to Plus.** A scheduled check detected the plan change and read
-  both accounts' live Plus five-hour and weekly limits. It skipped prompts
-  while the two five-hour windows were active.
-- **Reset alerts and reminders.** Dot's chat history records confirmed global
-  reset notices, banked announcements matched to their source emails, and
-  real 72-hour and 24-hour expiry warnings. Live Usage reads verified
-  account-specific banked inventory and expiry dates. A scheduled expiry test
-  verified that the same task rearms for its next reminder.
+Earlier live runs verified saved-account switching and restoration, Plus and
+Pro Usage reads, a plan transition, and fixed reset readbacks. They also
+verified reset notices, banked inventory checks, expiry warnings, and expiry
+task rearming. These past results do not verify the current Instant send path.
 
 Dot stays on the plain Default / Instant path. It never buys credits,
 redeems banked resets or retries an uncertain send.
