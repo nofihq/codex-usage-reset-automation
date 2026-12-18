@@ -1,11 +1,11 @@
 # Codex usage windows with Dot
 
 One native Dot cloud task checks ChatGPT Plus and Pro usage, then optionally
-sends one tiny Default / Instant text-only health check when eligible. It
+sends one tiny included request to start an eligible idle usage window. It
 archives the completed check chat and schedules the next check. Your computer
-can be off. An Instant `OK` confirms the chat path works, not that a metered
-window started. It uses the unified ChatGPT composer, not a separate Work tab
-or Work model controls. The Codex app remains separate. See [OpenAI’s unified composer guide](https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt).
+can be off. Keep the unified composer on Default at the lowest included
+higher-reasoning level available, with ordinary speed. No named model or
+separate Work controls are required. The Codex app remains separate. See [OpenAI’s unified composer guide](https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt).
 
 | What your account shows in Usage | What Dot checks |
 | --- | --- |
@@ -62,7 +62,7 @@ time zones and account labels.
 
 | Event | Example |
 | --- | --- |
-| Health check | Default Instant check passed. Next run {time and zone}. |
+| Activation | Included usage window verified. Next run {time and zone}. |
 | Forecast | Possible global reset. |
 | Confirmation | Tibo confirmed a global reset. Checking your Usage. |
 | Banked grant | Banked reset available on {account}. Expires {date, time and zone}. |
@@ -73,8 +73,9 @@ time zones and account labels.
 - Watch a real scheduled wake. With an active window, check that Dot reads the
   correct allowance and keeps or updates the next run without sending.
 - With an eligible idle window, verify the exact completed `OK`, the exact
-  archived chat, the saved next run and the account’s actual Usage readback.
-  Do not claim the check started a new metered window.
+  archived chat and the saved next run. Count activation only when two live
+  Usage reads at least 60 seconds apart agree on a new fixed reset consistent
+  with the request. An Instant `OK` without a new fixed reset is not a pass.
 - Check that a forecast and its confirmation each get one notice, redelivery is
   quiet, a banked grant only appears as available after an account check, and an
   expiry warning rearms the same task. Test the branches with examples and
@@ -85,7 +86,7 @@ time zones and account labels.
 Earlier live runs verified saved-account switching and restoration, Plus and
 Pro Usage reads, a plan transition, and fixed reset readbacks. They also
 verified reset notices, banked inventory checks, expiry warnings, and expiry
-task rearming. These past results do not verify the current Instant send path.
+task rearming. These past results do not verify the current activation path.
 
-Dot stays on the plain Default / Instant path. It never buys credits,
+Dot stays on Default and uses included allowance only. It never buys credits,
 redeems banked resets or retries an uncertain send.
