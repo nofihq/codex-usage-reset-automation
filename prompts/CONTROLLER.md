@@ -1,4 +1,4 @@
-# Codex usage window activation
+# Codex usage checks and Instant health check
 
 Use one native cloud task and the owner's authorized saved ChatGPT account or
 accounts. Keep exact emails and optional labels in the private task setup.
@@ -51,51 +51,41 @@ account.
 
 Keep one small private attempt memo per account in the saved task instructions.
 Identify the exact plan/window, pending or final state, and owned chat if known.
-Reconcile the latest memo and ensure this task is the sole activation writer.
+Reconcile the latest memo and ensure this task is the sole scheduled health-check writer.
 For a new setup, establish a known-unsent baseline for a freshly observed
 eligible window. Missing history alone does not establish zero attempts. If a
 prior unknown Send could apply, reconcile the original chat and Usage before a
 new write. Keep unresolved evidence and preserve other accounts' memos.
 
 With a clean eligible window, verify zero purchased credits and auto-reload
-off. Use an empty Work chat. Set the Work effort to its actual minimum and
-keep Fast off. Use GPT-5.6 Luna or GPT-6 Luna where included. If the normal
-model picker returns to Default, check the effective model at the lowest
-Work slider position. Some accounts resolve to GPT-6 Luna at that setting.
-Proceed only when the same composer explicitly identifies an included Luna
-and still shows Work. If the selected model exposes a separate effort
-control, set it to its minimum and recheck the effective model and Fast
-setting. Use the control's actual range to verify the minimum. If the
-effective model is unclear or different, skip the send and report the
-selection failure once. Respect any current lock, access restriction or
-action review.
+off. Use an empty ordinary ChatGPT composer in Default / Instant. Do not pin a
+model or change reasoning, speed, or account settings. Send only if the live
+composer verifies Default / Instant text-only mode with no paid, locked or
+ambiguous state. Respect normal action review. Never fall back to a metered
+mode to force a usage window to start.
 
 Before sending, save and read back a pending claim for this exact account and
-window. Recheck the account, chat and options. If the claim failed or one is
+window, keyed to its last verified applicable fixed boundary. Recheck the account, chat and options. If the claim failed or one is
 already present for the same window, stop. Send exactly once:
 
 > Reply with only OK.
 
-Verify the exact completed `OK`. Read the applicable fixed reset twice at least
-60 seconds apart. To report activation, both reads must show the same new
-boundary consistent with the request. Archive only the exact completed chat and
-verify its archived state. Save and read back the actual result and next run.
-If the send is uncertain, keep the pending claim and do not retry.
-
-An explicitly requested one-time smoke test may use an active window with
-ordinary included allowance. Give that test a distinct pending claim under the
-same safeguards and verify the existing fixed reset twice. Report a successful
-smoke test as a test with the weekly or five-hour reset unchanged, if verified.
-Keep the ordinary activation schedule. Never spend credits or redeem a reset.
+Verify the exact completed `OK`. This is a plain-text health check, not a Work
+or Codex activation. Re-read Usage and distinguish any independently observed
+fixed boundary from the health check; do not claim the request started or
+refilled a usage window. Archive only the exact completed chat and verify its
+archived state. Save and read back the actual result and next run. If a send
+is uncertain, keep the pending claim and do not retry. On idle checks with no
+new fixed boundary, preserve the five-hour fallback and the last applicable
+per-account receipt; a moving estimate never starts a new send budget.
+Never spend credits or redeem a reset.
 
 ## Default messages
 
-Use one short line per verified activation, requested test, or new blocker.
+Use one short line per verified health check or new blocker.
 Leave routine unchanged checks quiet. Fill in actual times with a time zone.
 Use a short account label when multiple accounts are configured. The owner can
 edit these lines without changing the checks or the attempt memos.
 
-- Activated 5-hour window. Next run {next run}.
-- Activated Pro weekly window. Next run {next run}.
-- {plan} test passed. Reset unchanged at {reset time}.
+- Default Instant check passed. Next run {next run}.
 - {account} needs attention. {specific blocker}.
