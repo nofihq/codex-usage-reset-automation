@@ -9,7 +9,10 @@ claims relevant to an authorized account's current plan.
 - **Forecast.** Send one possibility heads-up from the authenticated source.
 - **Confirmed global reset.** Send one confirmation attributed to the source.
   Hand off the original event and source to the existing usage-check task using
-  normal native controls. It checks the relevant accounts' Usage. Report an
+  normal native controls. Queue an immediate live Usage check of relevant
+  accounts, including any Plus account deferred because its weekly allowance
+  reached 0%; do not wait for the ordinary weekly or five-hour schedule. Only
+  the usage-check task can send an eligible activation request. Report an
   account refill or retime only from that account's verified Usage.
 - **Banked announcement.** Say that a grant was announced and availability is
   pending. A publisher's monitoring account is a source-only observation.
