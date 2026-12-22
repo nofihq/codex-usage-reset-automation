@@ -19,11 +19,19 @@ verification. Keep any actual review or access restriction in force.
 
 Run on the native schedule, an explicit owner test, or an authenticated
 confirmed-global handoff from the reset-email task. Read the current plan,
-**Settings → Usage**, and the applicable allowances on each visit.
+**Settings → Usage**, and the applicable allowances for each account due for a
+check. A capped Plus account may be deferred as described below.
 
 - **Plus with five-hour and weekly rows.** Use the five-hour window. Require
-  included allowance in both rows and wait for the weekly reset if it is the
-  limiting cap.
+  included allowance in both rows. If weekly allowance is exhausted (0%),
+  send nothing even if the five-hour window has reset. Save the verified
+  account-specific weekly boundary and hold routine activation and Usage
+  checks for that account until that boundary plus two minutes. Do not poll
+  every five hours solely for a capped account. A known verified refill or
+  authenticated confirmed-global handoff may trigger an immediate live Usage
+  check before the saved boundary. Reverify both rows and all eligibility
+  gates; never assume a refill or redeem a reset. If the weekly boundary is
+  unknown, keep conservative read-only recovery checks until it is verified.
 - **Pro with a weekly row only.** Use the weekly window and its included
   allowance. Apply the five-hour recovery cadence to checks only.
 - **Changed plan.** Use the new rules when the live plan and matching Usage rows
@@ -40,12 +48,19 @@ live check. A forecast or new banked grant leaves the timer alone. If Usage
 shows a changed reset boundary, schedule from that verified boundary and
 attribute the change only when the account evidence identifies its cause.
 
-Save the next native run at the earliest applicable future fixed boundary plus
-two minutes, capped by a five-hour recovery check. Keep the five-hour repeat,
-respect a user pause, and read back the actual enabled schedule and time zone.
-Use the fallback when a fixed time is unavailable. Avoid inventing an exact
-boundary from a relative estimate. A held account must not delay an eligible
-account.
+Save the next native run at the earliest due check across the configured
+accounts. For eligible, active, or unresolved accounts, use the applicable fixed
+boundary plus two minutes, with five-hour recovery as needed. Exclude a known
+weekly-capped Plus account from ordinary five-hour checks; its next ordinary
+check is the saved weekly boundary plus two minutes. If every configured
+account is verified weekly-capped on Plus, rearm the same task for the earliest
+verified weekly reset plus two minutes instead of polling every five hours.
+Resume the ordinary cadence when live eligibility permits. Preserve the other
+accounts' independent eligibility and recovery checks; a held account must not
+delay an eligible account. An authenticated confirmed-global handoff overrides
+a deferral for an immediate live check, not an automatic Send. Respect a user
+pause and read back the actual enabled schedule and time zone. Never invent an
+exact boundary from a relative estimate.
 
 ## Send and verify
 
@@ -82,7 +97,8 @@ actual result and next run. If a send is uncertain, keep the pending claim and
 do not retry. Keep any existing claim for the same interval, including an
 Instant receipt; it does not authorize another send. A moving estimate never
 creates a new send budget. Keep the five-hour fallback when no new fixed
-boundary is verified. Never spend credits or redeem a reset.
+boundary is verified, except for a verified Plus weekly cap whose known
+weekly boundary controls its next ordinary check. Never spend credits or redeem a reset.
 
 ## Default messages
 
