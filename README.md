@@ -9,13 +9,18 @@ substitute another reasoning level or pin a model. No separate Work controls are
 
 | What your account shows in Usage | What Dot checks |
 | --- | --- |
-| Plus with a five-hour limit and a weekly cap | Read both rows and use verified boundaries; skip active windows and limiting caps. |
+| Plus with a five-hour limit and a weekly cap | Read both rows and use verified boundaries. Skip active windows; at 0% weekly, defer routine checks for that account until its verified weekly reset + two minutes. |
 | Pro with a weekly limit only | Read the weekly allowance and verify the actual weekly boundary. |
 
-Dot reads the live plan and allowances each time, so a plan change takes effect
-on the next check. With two Plus accounts, each follows the same five-hour
+Dot reads the live plan and allowances whenever an account is due for a check,
+so a plan change takes effect on that check. With two Plus accounts, each follows the same five-hour
 rules on its own window. One task schedules the next check from the earliest
-verified boundary, with a five-hour fallback.
+verified boundary, with five-hour recovery for accounts that still need it.
+If every configured account is verified weekly-capped on Plus, the same task
+waits until the earliest weekly reset + two minutes; it does not poll capped
+accounts every five hours. Other accounts continue independently. A confirmed
+global reset or independently verified refill can prompt an immediate live
+check before the weekly boundary. No banked reset is redeemed.
 
 ## Set up
 
@@ -26,7 +31,8 @@ verified boundary, with a five-hour fallback.
    your existing usage-check task or create one native cloud task. Schedule the
    first check for a verified eligible reset plus two minutes, or within five
    hours if sooner. If Usage shows an eligible idle window, you can run the
-   first check now. Keep a five-hour repeating fallback.
+   first check now. Keep a five-hour fallback for accounts that need recovery;
+   defer verified weekly-capped Plus accounts as described above.
 3. Verify the saved task is enabled. Confirm its account list, next run, time
    zone, and that it can open Usage through the saved session. For two accounts,
    verify a round trip that leaves the original account active.
@@ -42,8 +48,8 @@ records out of this public repository.
 For Tibo updates, set up one native Gmail New emails task using
 [the email prompt](prompts/RESET_EMAILS.md). Use the exact sender
 `alerts@notify.codex-reset.com` from the [Codex Reset tracker](https://codex-reset.com/).
-A forecast and its later confirmation each get one update. A global report
-triggers a Usage check. A banked grant is reported as available only after
+A forecast and its later confirmation each get one update. A confirmed global report
+triggers an immediate Usage check, including deferred weekly-capped accounts. A banked grant is reported as available only after
 Dot verifies it in the matching account.
 
 Use [the expiry prompt](prompts/EXPIRY_WARNINGS.md) for one native one-time task
@@ -72,6 +78,11 @@ time zones and account labels.
 
 - Watch a real scheduled wake. With an active window, check that Dot reads the
   correct allowance and keeps or updates the next run without sending.
+- With 0% weekly on Plus, verify that a five-hour reset causes no Send or
+  routine check for that account. Verify the saved weekly-boundary deferral,
+  independent checks of other accounts, and immediate live recheck on an
+  authenticated confirmed-global event. If all accounts are verified capped,
+  verify the next ordinary wake is the earliest weekly reset + two minutes.
 - With an eligible idle window, verify the exact completed `OK`, the exact
   archived chat and the saved next run. Count activation only when two live
   Usage reads at least 60 seconds apart agree on a new fixed reset consistent
